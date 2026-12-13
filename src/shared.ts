@@ -1,6 +1,6 @@
 import type { WeilaRes } from './types'
 import { isObject, objectKeys } from '@antfu/utils'
-import MD5 from 'crypto-js/md5'
+import { MD5 } from 'crypto-js'
 import { nanoid } from 'nanoid'
 
 function sign(et: number, key: string): string {
