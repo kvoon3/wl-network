@@ -1,4 +1,3 @@
-import type { AxiosInstance, AxiosRequestConfig } from 'axios'
 import type { Hookable } from 'hookable'
 
 export interface WeilaRes<T = undefined> {
@@ -15,10 +14,6 @@ export interface CreateWeilaApiOptions {
   baseURL?: string
   query?: () => Record<string, any>
   hooks?: Hookable
-}
-
-export interface WeilaRequestInstance extends AxiosInstance {
-  post: <T = any, R = T, D = any>(url: string, data?: D, config?: AxiosRequestConfig<D>) => Promise<R>
 }
 
 export interface WeilaHooks {

@@ -26,15 +26,11 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },
-  "peerDependencies": {
-    "axios": "^1.10.0",
-    "crypto-js": "^4.2.0",
-    "md5": "^2.3.0",
-    "ofetch": "^1.4.1"
-  },
   "dependencies": {
+    "crypto-js": "^4.2.0",
     "hookable": "^5.5.3",
     "nanoid": "^5.1.6",
+    "ofetch": "^1.4.1",
     "unstorage": "^1.17.3"
   },
   "devDependencies": {
@@ -43,12 +39,9 @@
     "@antfu/utils": "^9.3.0",
     "@kvoon/utils": "^0.3.1",
     "@types/crypto-js": "^4.2.2",
-    "@types/md5": "^2.3.6",
-    "axios": "^1.13.2",
     "bumpp": "^10.3.1",
     "eslint": "^9.39.1",
     "lint-staged": "^16.2.7",
-    "md5": "^2.3.0",
     "ofetch": "^1.5.1",
     "simple-git-hooks": "^2.13.1",
     "taze": "^19.9.0",

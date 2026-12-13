@@ -1,7 +1,11 @@
 import type { WeilaRes } from './types'
 import { isObject, objectKeys } from '@antfu/utils'
-import md5 from 'md5'
+import MD5 from 'crypto-js/md5'
 import { nanoid } from 'nanoid'
+
+function sign(et: number, key: string): string {
+  return MD5(`${et}${key}`).toString()
+}
 
 interface V1Query {
   'app_id': string
@@ -22,7 +26,7 @@ interface V2Query {
 export function v1Query(appName: string, app_id: string, key: string): V1Query {
   const timestamp = Date.now() || -1
   const et = Math.floor(timestamp / 1000)
-  const app_sign = md5(`${et}${key}`)
+  const app_sign = sign(et, key)
   const uuid = getOrCreateUuid(appName)
 
   const res: V1Query = {
@@ -43,7 +47,7 @@ export function v1Query(appName: string, app_id: string, key: string): V1Query {
 export function v2Query(appName: string, app_id: string, key: string): V2Query {
   const timestamp = Date.now() || -1
   const et = Math.floor(timestamp / 1000)
-  const app_sign = md5(`${et}${key}`)
+  const app_sign = sign(et, key)
   const app_sign_v2 = getMd5Middle8Chars(app_sign)
   const uuid = getOrCreateUuid(appName)
 
